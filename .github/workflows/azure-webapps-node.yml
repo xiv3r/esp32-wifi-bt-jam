@@ -1,7 +1,11 @@
 name: Build ESP32 WiFi BT Jam Firmware
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '*.ino'
       
 permissions:
   contents: write
@@ -30,7 +34,7 @@ jobs:
         arduino-cli core install esp32:esp32
         
         # Compile firmware
-        mv *.ino esp32-wifi-bt-jam.ino
+        # mv *.ino esp32-wifi-bt-jam.ino
         arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=noota_ffat --output-dir firmware .
 
         # Rename
